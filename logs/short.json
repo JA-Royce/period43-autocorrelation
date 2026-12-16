@@ -1,0 +1,1 @@
+{"starting_masks": [1174, 1356], "det": -211, "zero_mask_residue": 59, "witness_trace": 334, "required": 420, "translation_classes": 9920, "ordered": 426560, "affine_classes": 244, "orbit_sizes": [[2, 1], [6, 1], [14, 9], [42, 233]], "min_outside": 7, "alphabet_classes": 0}

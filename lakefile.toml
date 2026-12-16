@@ -1,0 +1,7 @@
+name = "period43"
+version = "0.1.0"
+defaultTargets = ["Period43"]
+
+[[lean_lib]]
+name = "Period43"
+precompileModules = true

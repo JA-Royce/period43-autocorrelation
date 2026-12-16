@@ -1,0 +1,17 @@
+cff-version: 1.2.0
+message: "Please cite the accompanying preprint and specify the version of the certificates."
+type: dataset
+title: "Period 43 — Integer certificates and Lean proofs"
+version: "0.1.0"
+repository-code: "https://github.com/JA-Royce/period43-autocorrelation"
+authors:
+  - name: "JA-Royce"
+abstract: "Certificates for integer sequences with periodic autocorrelation 947 delta_0 minus 22 and sum one."
+preferred-citation:
+  type: unpublished
+  title: "A congruence modulo 211 for two-level integer autocorrelation at period 43"
+  authors:
+    - name: "JA-Royce"
+  year: 2026
+  notes: "English preprint v0.1.0 with Lean 4 proofs and integer certificates."
+  url: "https://github.com/JA-Royce/period43-autocorrelation/blob/main/paper/period43-en.pdf"

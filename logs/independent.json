@@ -1,0 +1,186 @@
+{
+  "result": "PASS",
+  "determinant": -211,
+  "trace_ratio": 334,
+  "trace_floor": 420,
+  "directions": 2097152,
+  "representatives": 49940,
+  "excluded": 49696,
+  "by_tag_and_orbit_size": [
+    [
+      1,
+      42,
+      49696
+    ],
+    [
+      2,
+      2,
+      1
+    ],
+    [
+      2,
+      6,
+      1
+    ],
+    [
+      2,
+      14,
+      9
+    ],
+    [
+      2,
+      42,
+      233
+    ]
+  ],
+  "positive_dilations_checked": 10248,
+  "translation_classes": 9920,
+  "ordered": 426560,
+  "affine": 244,
+  "sharp": [
+    [
+      81284,
+      [
+        0,
+        4,
+        5,
+        25,
+        28,
+        34,
+        36
+      ]
+    ]
+  ],
+  "outside_histogram": [
+    [
+      7,
+      1
+    ],
+    [
+      8,
+      2
+    ],
+    [
+      9,
+      1
+    ],
+    [
+      10,
+      2
+    ],
+    [
+      11,
+      6
+    ],
+    [
+      12,
+      4
+    ],
+    [
+      13,
+      14
+    ],
+    [
+      14,
+      16
+    ],
+    [
+      15,
+      27
+    ],
+    [
+      16,
+      32
+    ],
+    [
+      17,
+      23
+    ],
+    [
+      18,
+      29
+    ],
+    [
+      19,
+      23
+    ],
+    [
+      20,
+      18
+    ],
+    [
+      21,
+      17
+    ],
+    [
+      22,
+      11
+    ],
+    [
+      23,
+      8
+    ],
+    [
+      24,
+      5
+    ],
+    [
+      25,
+      2
+    ],
+    [
+      26,
+      2
+    ],
+    [
+      27,
+      1
+    ]
+  ],
+  "rejection_tests": [
+    [
+      "single entry",
+      "length or mass"
+    ],
+    [
+      "mass preserved",
+      "autocorrelation 1174 at 0"
+    ],
+    [
+      "false direction",
+      "incorrect mask"
+    ],
+    [
+      "false tag",
+      "positive trace or residue"
+    ],
+    [
+      "bad exclusion",
+      "root 0 of 0"
+    ],
+    [
+      "wrong length",
+      "record shape"
+    ],
+    [
+      "duplicate class",
+      "overlapping or duplicate orbit"
+    ],
+    [
+      "deleted class",
+      "missing direction"
+    ],
+    [
+      "table column 1",
+      "orbit metadata"
+    ],
+    [
+      "table column 2",
+      "outside count"
+    ],
+    [
+      "packed byte",
+      "packed data"
+    ]
+  ]
+}

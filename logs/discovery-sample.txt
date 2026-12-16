@@ -1,0 +1,3 @@
+CONTROL complete=11
+MODE 1 count=16 bound=16 unit=0 unresolved=0 steps=126352 swaps=63105
+Small discovery run only. No completeness inference.

@@ -1,0 +1,26 @@
+Period43.Basics declarations=58 theorems=41 IR=79
+PASS Period43.Basics
+Period43.Energy declarations=37 theorems=34 IR=3
+PASS Period43.Energy
+compiler helper outside kernel replay: Period43.encode._unsafe_rec unsafe=false partial=true
+Period43.Spectrum declarations=56 theorems=42 IR=68
+PASS Period43.Spectrum
+Period43.Symmetry declarations=61 theorems=43 IR=76
+PASS Period43.Symmetry
+Period43.Projection declarations=21 theorems=16 IR=15
+PASS Period43.Projection
+compiler helper outside kernel replay: Period43.minimalFrom._unsafe_rec unsafe=false partial=true
+compiler helper outside kernel replay: Period43.tally._unsafe_rec unsafe=false partial=true
+compiler helper outside kernel replay: Period43.seek._unsafe_rec unsafe=false partial=true
+compiler helper outside kernel replay: Period43.allBelow._unsafe_rec unsafe=false partial=true
+Period43.Census declarations=64 theorems=24 IR=105
+PASS Period43.Census
+Period43.Reduction declarations=33 theorems=25 IR=8
+PASS Period43.Reduction
+Period43.Verified declarations=13 theorems=8 IR=29
+PASS Period43.Verified
+compiler helper outside kernel replay: Period43.pow29._unsafe_rec unsafe=false partial=true
+Period43.Affine declarations=42 theorems=30 IR=63
+PASS Period43.Affine
+Period43 declarations=28 theorems=22 IR=9
+PASS Period43

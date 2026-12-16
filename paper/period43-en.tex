@@ -1,0 +1,358 @@
+\documentclass[11pt,a4paper]{article}
+\newcommand{\runningtitle}{Integer autocorrelation at period 43}
+\newcommand{\edition}{Research preprint \quad v0.1.0 \quad 15 December 2026}
+\newcommand{\dateofpaper}{15 December 2026}
+\input{preamble}
+\hypersetup{pdftitle={A congruence modulo 211 for two-level integer autocorrelation at period 43}}
+\newtheorem{theorem}{Theorem}
+\newtheorem{lemma}[theorem]{Lemma}
+\newtheorem{corollary}[theorem]{Corollary}
+\linespread{1.085}
+\begin{document}
+\paperhead{DISCRETE MATHEMATICS \quad / \quad PREPRINT}{A congruence modulo 211 for two-level\\integer autocorrelation at period 43}
+
+\noindent\textbf{Abstract.}
+We classify all integer sequences of period 43, sum one and periodic autocorrelation
+$947\delta_0-22$. Each translation class is encoded by a choice of one zero from
+each of 21 reciprocal pairs modulo 947. We prove that a single linear congruence
+on the signs of these choices characterizes realizability. Two solutions and one
+exclusion vector suffice for the arithmetic part of the proof. The resulting
+$426\,560$ sequences form $9\,920$ translation classes and 244 affine classes.
+For an alphabet forced by an order-five multiplier, at least seven entries lie
+outside the alphabet, with equality in one affine class. A second proof in Lean~4
+uses integer certificates for all $49\,940$ orbits of choices. The application
+excludes a restricted case of a bordered array of order 3788.
+
+\medskip
+\noindent\textbf{Keywords.} Periodic autocorrelation, cyclotomic norm, difference families, finite Fourier transform, computer-assisted proof.\\
+\textbf{MSC 2020.} 05B20, 11R18, 11Y50.
+
+\section{The classification problem}
+For $x\colon\Z/43\Z\to\Z$ put $P_x(t)=\sum_j x_j x_{j+t}$. Write $\Sset$ for
+the set of solutions to
+\begin{equation}\label{eq:problem}
+ \sum_j x_j=1,\qquad \pc .
+\end{equation}
+All subscripts are cyclic. Define $X(z)=\sum_{k=0}^{42}x_kz^k$. In $\F_{947}$
+let $w_j=22^{3^j}$ for $0\le j<21$. A mask $b\in\{0,1\}^{21}$ prescribes
+$X(w_j^{\,1-2b_j})=0$ for every $j$. We identify it with
+$[b]=\sum_j2^j b_j$. Translations replace $x_i$ by $x_{i+t}$, and affine
+changes replace it by $x_{ai+t}$ with $a\ne0$ in $\F_{43}$.
+
+\begin{theorem}\label{thm:main}
+Each $x\in\Sset$ has exactly one mask. A mask is realized precisely when
+\begin{equation}\label{eq:test}
+ \boxed{\displaystyle H(b)=\sum_{j=0}^{20}(1-2b_j)26^j\equiv0\pmod{211}.}
+\end{equation}
+Each realized mask gives one translation class. There are $9\,920$ such masks,
+$426\,560$ ordered solutions and $244$ affine classes.
+For $\D=\{0,\pm1,\pm4,\pm5,\pm6,\pm9,\pm10,\pm11\}$, the number
+$\Nout(x)=|\{i:x_i\notin\D\}|$ is at least seven. Equality holds exactly on
+the affine orbit of the sequence $x^*$ in Appendix~A, of mask 81284.
+\end{theorem}
+
+\clearpage
+\section{Reciprocal roots and the trace bound}
+Compression and Fourier methods for complementary sequences and difference
+families are developed in \cite{DK1,DK2}. The norm formulation is related to
+the general algorithms of \cite{HS}. A separate computational manuscript
+\cite{IIS} treats a prime gap smaller than the period. Here $947>43$.
+Our proof uses an explicit lattice of mask differences. Its index agrees with
+a tabulated class number at conductor 43 \cite{classes}, but no class-number
+computation is needed. We make no claim of priority.
+
+Let $\zeta$ be a primitive complex 43rd root and
+$R=\Z[\zeta]=\Z[z]/(\Phi)$, where $\Phi=1+z+\cdots+z^{42}$.
+Write $X=X(\zeta)$ and let a bar denote complex conjugation.
+Equation~\eqref{eq:problem} implies
+\begin{equation}\label{eq:norm}
+ X\bar X=947,\qquad X\equiv1\pmod{1-\zeta}.
+\end{equation}
+Conversely, $R/(1-\zeta)\simeq\F_{43}$. Any 43 coefficients representing
+$X$ can be changed by a common integer to make their sum one, uniquely.
+The coefficients $P_x(t)-947\mathbf1_{t=0}$ then represent zero in $R$,
+so all are equal. Their sum is $-946$, giving \eqref{eq:problem}.
+
+Trial division verifies primality of 43, 211 and $p=947$. The orders of
+$22\bmod p$ and $3\bmod43$ are 43 and 42, respectively, with
+$3^{21}\equiv-1\bmod43$. Hence the roots of $\Phi\bmod p$ are precisely
+$w_j,w_j^{-1}$. At least one evaluation in each pair vanishes by
+\eqref{eq:norm}. Each root lifts uniquely to any modulus $p^k$.
+Indeed, adding $d p^k$ to a lift modulo $p^k$ adjusts the next digit of
+$\Phi$ by $d\Phi'$ modulo $p$, with $\Phi'$ a unit. Inverse roots lift
+as inverses. If both evaluations vanished modulo $p$, the product at a
+lift modulo $p^2$ would be zero, contradicting $p\not\equiv0\bmod p^2$.
+
+\begin{lemma}\label{lem:trace}
+For $U=\sum u_i\zeta^i$ with $u_i\in\Z$ and residue $r\in[0,42]$ modulo
+$1-\zeta$,
+\[
+ T(U):=\Tr_{\mathbb Q(\zeta)/\mathbb Q}(U\bar U)
+ =43\sum_i u_i^2-\Big(\sum_i u_i\Big)^2\ \ge\ r(43-r).
+\]
+A realized mask determines a single translation class.
+\end{lemma}
+\begin{proof}
+Summing over the 42 nontrivial roots gives the identity. Normalize the
+coefficient sum to $r$ and use $u_i^2\ge u_i$. If $X,Y$ have the same mask,
+$X\bar Y$ vanishes at all 42 roots modulo $p$. Reduction to degree at most
+41 shows $U=X\bar Y/p=X/Y\in R$. Now $U\bar U=1$, $r=1$, and
+$T(U)=42$. Equality forces all normalized coefficients to be zero or one.
+Thus $U=\zeta^t$ for some $t$. Conversely translation preserves the mask.
+Every translation orbit has size 43, since a constant integer vector cannot
+have sum one and the period is prime.
+\end{proof}
+
+\paragraph{A numerical check on the normalization.}
+For any solution, the trivial Fourier coefficient is $1$, whereas the
+42 nontrivial coefficients have squared modulus $947$. Parseval gives
+$(1+42\cdot947)/43=925$, as required at zero shift. This distinction
+between the trivial and nontrivial characters also explains the additive
+constant in the transfer formula of Section~5.
+
+\clearpage
+\section{A lattice certificate for the congruence}
+\begin{lemma}\label{lem:closure}
+Suppose $b^{(i)}$ are realized masks and $\lambda_i\in\Z$ sum to one.
+If $b=\sum_i\lambda_i b^{(i)}$ is binary, it is realized.
+\end{lemma}
+\begin{proof}
+Choose corresponding $X_i$ and form $X=\prod_i X_i^{\lambda_i}$ in
+$\mathbb Q(\zeta)$. Write $X=N/p^d$ with $d=\sum_{\lambda_i<0}(-\lambda_i)$.
+The numerator is a product of $d+1$ original factors and $d$ conjugate factors,
+with repetition. At the lifted pair $w_j,w_j^{-1}$, the respective numbers of
+factors vanishing modulo $p$ are
+\[
+ d+1-b_j,\qquad d+b_j.
+\]
+For example the first count is
+$\sum_{\lambda_i>0}\lambda_i(1-b^{(i)}_j)
++\sum_{\lambda_i<0}(-\lambda_i)b^{(i)}_j$.
+Both counts are at least $d$. For $d>0$ the polynomial of degree at most 41
+representing $N$ vanishes at all lifted roots modulo $p^d$. The Vandermonde
+determinant is a unit since the roots are distinct modulo $p$. Thus $X\in R$.
+At the root with count $d+1$ the same evaluation modulo $p^{d+1}$ shows
+that $X$ vanishes modulo $p$. This also handles $d=0$. Finally $X\bar X=p$
+and $X\equiv1\bmod(1-\zeta)$ since $p\equiv1\bmod43$.
+\end{proof}
+
+\paragraph{Why prime index suffices.}
+Let $L$ be generated by differences of known realized masks from one of
+them, $a$. The lemma puts every binary point of $a+L$ among the realized
+masks. If $L$ has prime index, adjoining any point outside that coset
+as a further realized mask would fill the whole cube. A single excluded
+point therefore settles the converse. We give the inputs for this argument.
+
+\paragraph{One exclusion.}
+The vector $m$ of Appendix~A gives $M=\sum m_i\zeta^i$ with $M(w_j)=0$
+for all $j$. Its sum is $-402$, squared length $11114$ and
+$T(M)=316298=334p$. If the all-zero mask had a solution $X$, the same
+divisibility argument as in Lemma~\ref{lem:trace} would give
+$V=M\bar X/p\in R$. Its residue is 28, yet $T(V)=334<28\cdot15=420$.
+
+\paragraph{Two inclusions.}
+The vectors $f,g$ of Appendix~A satisfy \eqref{eq:problem} and have masks
+$a,c$ of codes 1174 and 1356. Dilation $x_i\mapsto x_{3i}$ substitutes
+$z^{29}$ for $z$ and induces $S b=(1-b_{20},b_0,\ldots,b_{19})$.
+Since $26^{21}\equiv-1\bmod211$, one has $H(S b)=26H(b)$ in $\F_{211}$.
+Direct arithmetic gives $H(a)=H(c)=0$, $H(0)=59$. The matrix with rows
+\[
+ B=\big(Sa-a,\ S^2a-a,\ \ldots,\ S^{20}a-a,\ c-a\big)^{\mathsf T}
+ \qquad\text{(masks as columns)}
+\]
+has determinant $-211$. Appendix~A specifies the exact calculation.
+
+The row lattice $L$ lies in the kernel of $v\mapsto\sum v_j26^j\bmod211$.
+Both have index 211, hence coincide. If $H(b)=0$, then $b-a\in L$ and
+Lemma~\ref{lem:closure} gives a solution. Any realized $b$ off this hyperplane
+would enlarge $L$ by $b-a$ to all of $\Z^{21}$, by primality of 211.
+The lemma would then realize the excluded zero mask. This proves \eqref{eq:test}.
+
+\clearpage
+\section{Counting and the sharp alphabet bound}
+Let $C_j(t)$ count the signed sums of the first $j$ weights with residue $t$.
+Starting with $C_0(t)=\mathbf1_{t=0}$, iterate in $\Z/211\Z$ on the argument,
+using ordinary integers for the counts,
+\begin{equation}\label{eq:dp}
+ C_{j+1}(t)=C_j(t-26^j)+C_j(t+26^j).
+\end{equation}
+This gives $C_{21}(0)=9\,920$ and $\sum_t C_{21}(t)=2^{21}$.
+Lemma~\ref{lem:trace} gives the ordered count. Since 3 generates
+$\F_{43}^{\times}$, affine classes correspond exactly to $S$-orbits of
+realized masks. An orbit can be shorter than 42.
+
+\begin{center}
+\begin{tabular}{rrrr}
+\toprule
+Orbit length & Affine classes & Translation classes & Ordered sequences\\
+\midrule
+\tabledata
+\midrule
+Total & 244 & $9\,920$ & $426\,560$\\
+\bottomrule
+\end{tabular}
+\end{center}
+
+\paragraph{Exhaustion using the positive table.}
+For each row of \texttt{certificates/period43.tsv}, compute all 43 correlations
+and the sum, evaluate $X$ at the 42 roots, and reconstruct $b$. Form the set
+$O=\{[S^k b]:0\le k<42\}$. Require that the stored mask equal $\min O$, the
+stored size equal $|O|$ and that this minimum has not appeared before.
+This supplies disjoint orbits of actual solutions. Their sizes add to
+$C_{21}(0)$, so every realized mask is represented. The fourth column counts
+translations after dilation, accounting for stabilizers via the orbit length.
+
+\paragraph{Extremal class.}
+The alphabet $\D$ is precisely
+$\{u+5v:u\in\{-1,0,1\},\ -2\le v\le2,\ v\in\Z\}$.
+Counting entries outside $\D$ on the 244 rows gives one row at seven,
+two at eight, and none below seven. The row of mask 81284 has orbit
+length 14 and its exceptional positions, with indexing from zero, are
+\[
+\begin{array}{c|rrrrrrr}
+ i &0&4&5&25&28&34&36\\ \hline
+ x^*_i &2&2&-8&7&2&-8&-8
+\end{array}
+\]
+Thus $14\cdot43=602$ ordered sequences attain the bound. The statistic is
+invariant under all index permutations. This proves Theorem~\ref{thm:main}.
+The bound concerns changing entries to reach the alphabet alone. It makes
+no assertion that seven changes preserve the autocorrelation equations.
+
+\paragraph{Independent enumeration.}
+The second Python checker expands each positive row by all 42 nonzero
+multipliers and recomputes its mask and all correlations. A Gray-code walk
+updates one signed weight at a time and compares membership in the expanded
+set against \eqref{eq:test} at all $2^{21}$ masks. This checks the counting
+recurrence by a different calculation.
+
+\clearpage
+\section{A second proof by integer certificates}
+The formal development avoids cyclotomic arithmetic. Let $x\in\Sset$ and
+let $y\in\Z^{43}$ vanish at the same 21 chosen roots. Put $s=\sum_jy_j$,
+$D_t=\sum_j y_jx_{j+t}$, and
+\begin{equation}\label{eq:transfer}
+ z_t=(D_t+22s)/947.
+\end{equation}
+At every nontrivial 43rd root modulo 947, the transform of $D$ is
+$Y(w^{-1})X(w)=0$. Orthogonality gives $43D_t\equiv s\bmod947$,
+so $z_t$ is integral. This argument only requires one common zero per
+pair, even if $y$ has extra zeros.
+
+\begin{lemma}\label{lem:transfer}
+The transfer \eqref{eq:transfer} satisfies
+\[
+ \sum_t z_t=s,\qquad 947\sum_t z_t^2=\sum_j y_j^2+22s^2.
+\]
+Consequently a common-zero witness with $\sum_j y_j^2+22s^2<947s$
+excludes the mask. If $y$ is also a solution, it is a translate of $x$.
+\end{lemma}
+\begin{proof}
+We have $\sum D_t=s$. Expanding the square gives
+\[
+ \sum_t D_t^2=\sum_{i,j}y_i y_jP_x(j-i)=947\sum_j y_j^2-22s^2 .
+\]
+Substitution gives both identities. Since $z_t^2\ge z_t$, the strict
+inequality is impossible. For a second solution the sum and squared length
+of $z$ are both one, so some $D_t=925$. The squared distance from $y$ to
+the corresponding translate of $x$ is $925+925-2D_t=0$.
+\end{proof}
+
+\paragraph{Finite proof obligations.}
+Modulo 947 the correlation equation guarantees at least one zero per pair.
+For each least mask in a rotation orbit the checker verifies the prescribed
+21 zeros. If \eqref{eq:test} fails, it checks the strict inequality of
+Lemma~\ref{lem:transfer}. Otherwise it checks a genuine solution, a nonzero
+evaluation on the other side of every pair and $\Nout\ge7$. There are
+$49\,696$ negative and $244$ positive records. Existence and uniqueness up to
+translation transfer to all masks by dilation. The proof uses $S^{-1}$,
+induced by multiplication of indices by 29. Descent to a smaller encountered
+mask justifies the reduction without assuming an external orbit list complete.
+
+\paragraph{Trust boundary.}
+Lean 4.28.0 verifies the classification by this second route. Finite tables
+and scans use \texttt{native\_decide}, whose dependencies include
+\texttt{Lean.ofReduceBool} and \texttt{Lean.trustCompiler}. The first proof,
+including Lemma~\ref{lem:closure}, is mathematical prose. Exact Python
+checks use the same data and separate code. Neither verifier relies on
+the success of the floating-point search that found the witnesses.
+
+\clearpage
+\section{A restricted application at order 3788}
+Take the additive group $G=\Z/2\Z\times\F_{11}\times\F_{43}$. In the
+width-four convention of Hanson \cite{H}, consider four sign functions
+$f_i$ on $G$, with distinguished index $X$, subject to
+\begin{equation}\label{eq:border}
+\begin{aligned}
+ \sum_i P_{f_i}(a,b,t)&=3788\,\mathbf1_{(a,b,t)=0}-4(-1)^a,\\
+ \sum_{a,b,t}(-1)^a f_i(a,b,t)&=2\,\mathbf1_{i=X}.
+\end{aligned}
+\end{equation}
+Here $P_f(h)=\sum_{g\in G} f(g)f(g+h)$. The order parameter is
+$4|G|+4=3788$. Assume that in every fibre with $a,t$ fixed the signs are
+constant on the orbits of an order-five multiplier in the 11-coordinate,
+possibly after recentering. Put
+\[
+ B_i(a,t)=\sum_b f_i(a,b,t),\qquad
+ T_i(t)=\tfrac12\big(B_i(0,t)-B_i(1,t)\big).
+\]
+\begin{corollary}\label{cor:application}
+Under these assumptions at least one $T_i$ with $i\ne X$ is nonzero.
+\end{corollary}
+\begin{proof}
+Orbit sizes $1,5,5$ give $B_i(a,t)\in\{\pm1,\pm9,\pm11\}$ and
+$T_i(t)\in\D$. Summing the first identity in \eqref{eq:border} over the
+shift $b$ pairs each fibre sum with the shifted fibre sum. Subtracting
+the $a=1$ identity from the $a=0$ identity gives
+\[
+ 4\sum_i P_{T_i}(t)=3788\,\mathbf1_{t=0}-88 .
+\]
+The second identity gives $\sum_t T_X(t)=1$. If all three ordinary
+differences vanished, $T_X$ would solve \eqref{eq:problem} entirely in $\D$,
+contradicting Theorem~\ref{thm:main}.
+\end{proof}
+No multiplier in the 43-coordinate is assumed. The corollary leaves open
+instances with a nonzero ordinary difference, models without the stated
+fivefold symmetry and other constructions. It gives neither a matrix nor
+a nonexistence theorem for order 3788.
+
+\paragraph{Scope of formalization.}
+The theorem \texttt{ordinary\_obstruction} starts with the projected sums
+$B_i$, their allowed values, the distinguished mass and the displayed
+projected correlation equation. The derivation from the block functions
+is given above. The full bordered array is outside the formalization.
+
+\paragraph{Reproducibility and authorship.}
+The companion release contains all proof sources, arithmetic certificates,
+verification logs and a hash manifest. JA-Royce is the public pen name.
+OpenAI Codex assisted with mathematical exploration, programming, formalization,
+manuscript drafting and translation. This preprint has not been peer reviewed.
+
+\clearpage
+\linespread{1.0}\selectfont
+\appendix
+\section{Exact data for the short proof}
+Read each of the four vectors from left to right, in four successive rows.
+Column $i$ gives the offset within a row. The final dash is padding.
+The file \texttt{basis.csv} omits the terminal zero of $m$.
+
+\input{data}
+
+\noindent The determinant in Section~3 can be reproduced by fraction-free
+elimination. For pivot $k$, swap in the first available nonzero pivot
+from below if necessary. With $d=1$ initially, replace each trailing entry
+for $i,j>k$ by
+\[
+ (B_{kk}B_{ij}-B_{ik}B_{kj})/d ,
+\]
+then set $d$ to the old pivot. Every division is exact. The last entry
+times the row-swap sign is $-211$. The short checker instead uses rational
+elimination. The following commands are relative to the release root.
+\begin{verbatim}
+python3 -B verification/short.py certificates/basis.csv
+python3 -B verification/independent.py
+lake build
+lake env lean Audit.lean
+\end{verbatim}
+\input{refs}
+\end{document}

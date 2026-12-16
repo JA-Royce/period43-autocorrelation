@@ -1,0 +1,10 @@
+{
+  "status": "all-rights-reserved",
+  "copyright_holder": "JA-Royce",
+  "active_public_license": null,
+  "inactive_options": {
+    "manuscripts": {"spdx": null, "license_text_file": null},
+    "code_and_lean": {"spdx": null, "license_text_file": null},
+    "certificate_data": {"spdx": null, "license_text_file": null}
+  }
+}

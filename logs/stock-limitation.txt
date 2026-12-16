@@ -1,0 +1,4 @@
+leanchecker found a problem in Period43.Symmetry
+replaying Period43.Reduction
+replaying Period43.Symmetry
+uncaught exception: (kernel) (interpreter) unknown declaration 'Period43.chi_dil._nativeDecide_1_1'

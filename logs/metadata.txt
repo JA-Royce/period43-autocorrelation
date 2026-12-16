@@ -1,0 +1,2 @@
+CFF 1.2.0 validation: PASS
+Workflow YAML and read permissions: PASS
